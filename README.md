@@ -9,14 +9,14 @@ XlsxWriter 3.3.4
 
 ## instalacion
 instalar las dependencias con el siguiente comando:
-''' bash
+```bash
 pip install - r requirements.txt
-'''
+```
 ## Ejecucion
 ejecutar el archivo principal:
-''' bash
+```bash
 python main.py
-'''
+```
 
 ## Autor
 Kenyol
