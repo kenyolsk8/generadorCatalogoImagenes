@@ -3,6 +3,17 @@ import xlsxwriter
 from PIL import Image, ImageFont, ImageDraw
 
 def solicitarCarpetaImagenes(mensaje):
+ """
+    Solicita y valida la ruta de una carpeta de imagenes.
+
+    Solicita repetidamente una ruta al usuario hasta que
+    corresponda a un directorio existente.
+
+    :param mensaje: Mensaje mostrado al usuario para solicitar la ruta.
+    :type mensaje: str
+    :return: Ruta de la carpeta de imagenes validada.
+    :rtype: str
+    """
  while True:
     entrada = input(mensaje).strip('"').strip("'")
     if not entrada:
@@ -17,6 +28,17 @@ def solicitarCarpetaImagenes(mensaje):
 
 def solicitarCarpetaDestino(mensaje):
 
+ """
+    Solicita y valida la ruta de la carpeta destino.
+
+    Solicita repetidamente una ruta al usuario hasta que
+    corresponda a un directorio existente o crea la carpeta si no existe.
+
+    :param mensaje: Mensaje mostrado al usuario para solicitar la ruta.
+    :type mensaje: str
+    :return: Ruta de la carpeta de destino validada.
+    :rtype: str
+    """
  while True:
     entrada = input(mensaje).strip('"').strip("'")
     if not entrada:
@@ -27,12 +49,30 @@ def solicitarCarpetaDestino(mensaje):
     return entrada
 
 def solicitarTextoMarcaAgua(mensaje):
+    """
+    Solicita al usuario el texto para la marca de agua.
+
+    :param mensaje: Mensaje mostrado al usuario para solicitar el texto.
+    :type mensaje: str
+    :return: Texto de la marca de agua o None si no se proporciona.
+    :rtype: str or None
+    """
     text = input(mensaje).strip()
     if not text:
         return None
     return text
 
 def procesarImagenes(carpetaEntrada, carpetaSalida, marcaAgua):
+  """
+    Procesa las imágenes en la carpeta de entrada y las guarda en la carpeta de salida.
+
+    :param carpetaEntrada: Ruta de la carpeta que contiene las imágenes.
+    :type carpetaEntrada: str
+    :param carpetaSalida: Ruta de la carpeta donde se guardarán las imágenes procesadas.
+    :type carpetaSalida: str
+    :param marcaAgua: Texto para la marca de agua.
+    :type marcaAgua: str or None
+  """
   validExtensions = {".jpg", ".jpeg", ".png"}
   reportsLog = []
   fontStyle = ImageFont.load_default(size=22)  
@@ -74,10 +114,20 @@ def procesarImagenes(carpetaEntrada, carpetaSalida, marcaAgua):
         anchoOriginal,
         altoOriginal,
         "Procesada"
-     ]) 
+        ])
     generarInformeExcel(carpetaSalida, reportsLog)
 
 def generarInformeExcel(carpetaSalida, reportsLog):
+  """
+
+  Genera un informe en formato Excel con los resultados del procesamiento de imágenes.
+
+  :param carpetaSalida: Ruta de la carpeta donde se guardará el informe.
+  :type carpetaSalida: str
+  :param reportsLog: Lista con los registros del procesamiento.
+  :type reportsLog: list
+  """
+
   reportPath = os.path.join(carpetaSalida, "reporte_imagenes.xlsx")
   workbook = xlsxwriter.Workbook(reportPath)
   worksheet = workbook.add_worksheet("Report Records")
