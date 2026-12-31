@@ -19,4 +19,4 @@ python main.py
 ```
 
 ## Autor
-Kenyol
+Kenyol Mora Vasquez
